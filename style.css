@@ -1,0 +1,226 @@
+/* 页面基础设置：使用浅米白背景与统一的盒模型，避免尺寸计算偏差。 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-width: 320px;
+    margin: 0;
+    background: #F8F6F1;
+    color: #23483F;
+    font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+}
+
+button {
+    font: inherit;
+}
+
+.page {
+    padding: 72px 28px 64px;
+}
+
+.attractions {
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+}
+
+.eyebrow {
+    margin: 0 0 12px;
+    color: #9B8061;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.attractions h1 {
+    margin: 0;
+    color: #005B49;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-align: center;
+}
+
+.section-description {
+    margin: 14px 0 38px;
+    color: #75827B;
+    font-size: 15px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.carousel {
+    --card-gap: 24px;
+}
+
+.carousel__viewport {
+    overflow: hidden;
+    padding: 4px 2px 12px;
+}
+
+.carousel__track {
+    /* 使用 Flex 横向排列卡片；nowrap 确保卡片留在同一行，轮播通过位移切换。 */
+    display: flex;
+    flex-wrap: nowrap;
+    /* gap 统一控制卡片之间的距离，JS 会读取这个值计算每次位移。 */
+    gap: var(--card-gap);
+    /* 起始位置对齐，避免卡片之间多余的分散空间影响轮播宽度计算。 */
+    justify-content: flex-start;
+    transition: transform 450ms ease;
+    will-change: transform;
+}
+
+.attraction-card {
+    /* PC端每张卡片占容器四分之一，扣除三段间距后精确适配一屏四张。 */
+    flex: 0 0 calc((100% - 72px) / 4);
+    overflow: hidden;
+    border-radius: 12px;
+    background: #FFFFFF;
+    box-shadow: 0 5px 18px rgba(27, 55, 45, 0.07);
+}
+
+.attraction-card img {
+    display: block;
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.attraction-card__body {
+    min-height: 142px;
+    padding: 20px 18px 22px;
+    text-align: center;
+}
+
+.attraction-card h2 {
+    margin: 0 0 10px;
+    color: #005B49;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.attraction-card p {
+    margin: 0;
+    color: #727C76;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.carousel__controls {
+    /* Flex 将左右箭头和底部圆点水平排列并垂直居中。 */
+    display: flex;
+    align-items: center;
+    /* 左右箭头分别贴近两侧，圆点组居中。 */
+    justify-content: space-between;
+    min-height: 44px;
+    margin-top: 16px;
+}
+
+.carousel__arrow {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(0, 91, 73, 0.2);
+    border-radius: 50%;
+    background: #FFFFFF;
+    color: #005B49;
+    cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.carousel__arrow:hover {
+    background: #005B49;
+    color: #FFFFFF;
+}
+
+.carousel__arrow:focus-visible,
+.carousel__dot:focus-visible {
+    outline: 3px solid #D7A96B;
+    outline-offset: 3px;
+}
+
+.carousel__dots {
+    /* 圆点也使用 Flex 排列，gap 负责提供一致的点击目标间距。 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.carousel__dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #C9D0CA;
+    cursor: pointer;
+    transition: width 180ms ease, background-color 180ms ease;
+}
+
+.carousel__dot[aria-current="true"] {
+    width: 24px;
+    border-radius: 5px;
+    background: #005B49;
+}
+
+@media (max-width: 1024px) {
+    .attraction-card {
+        /* 平板端一屏三张，扣除两段卡片间距。 */
+        flex-basis: calc((100% - 48px) / 3);
+    }
+}
+
+@media (max-width: 767px) {
+    .page {
+        padding: 56px 22px 48px;
+    }
+
+    .section-description {
+        margin-bottom: 28px;
+    }
+
+    .attraction-card {
+        /* 小屏端一屏两张，卡片宽度随容器与单段间距自适应。 */
+        flex-basis: calc((100% - 24px) / 2);
+    }
+
+    .attraction-card img {
+        height: 190px;
+    }
+}
+
+@media (max-width: 479px) {
+    .page {
+        padding: 44px 18px 40px;
+    }
+
+    .attractions h1 {
+        letter-spacing: 1px;
+    }
+
+    .section-description {
+        font-size: 14px;
+    }
+
+    .attraction-card {
+        /* 手机端卡片占满可视容器，一屏只展示一张。 */
+        flex-basis: 100%;
+    }
+
+    .attraction-card img {
+        height: 220px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carousel__track,
+    .carousel__arrow,
+    .carousel__dot {
+        transition-duration: 0.01ms;
+    }
+}
